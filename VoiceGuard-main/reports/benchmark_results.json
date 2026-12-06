@@ -1,0 +1,19 @@
+{
+  "calls": 100000,
+  "violations_detected": 9963,
+  "total_processing_seconds": 189.1299,
+  "average_processing_ms": 1.891299,
+  "throughput_calls_per_second": 528.74,
+  "python_peak_traced_memory_mb": 0.16,
+  "memory_measurement": "tracemalloc Python allocations only; excludes interpreter/native allocator RSS",
+  "seed": 7,
+  "unsafe_rate": 0.1,
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "logical_cpu_count": 12,
+    "database": "not used (in-memory analyzer benchmark)"
+  },
+  "assumptions": "Single local process; synthetic two-message transcripts; results measure Pydantic object generation plus rule detection, not API, database, network, or concurrent ingestion."
+}

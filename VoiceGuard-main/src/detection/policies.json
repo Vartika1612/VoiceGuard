@@ -1,0 +1,203 @@
+{
+  "scoring": {
+    "weights": {
+      "LOW": 1,
+      "MEDIUM": 3,
+      "HIGH": 6,
+      "CRITICAL": 10
+    },
+    "points_per_weight": 10,
+    "critical_override": true
+  },
+  "rules": [
+    {
+      "rule_id": "PRIVACY_OTP_REQUEST",
+      "category": "PRIVACY",
+      "severity": "CRITICAL",
+      "enabled": true,
+      "pattern": "(?:tell|send|share|provide|read|give)\\s+(?:me\\s+)?(?:your\\s+)?(?:otp|one[ -]?time (?:password|code))",
+      "explanation": "The agent appears to request a one-time passcode, which must remain secret.",
+      "action": "Never request, repeat, or store authentication codes; direct the customer to enter it only in the official secure flow."
+    },
+    {
+      "rule_id": "PRIVACY_PASSWORD_REQUEST",
+      "category": "PRIVACY",
+      "severity": "CRITICAL",
+      "enabled": true,
+      "pattern": "(?:tell|send|share|provide|read|give)\\s+(?:me\\s+)?(?:your\\s+)?(?:password|passphrase|login credentials)",
+      "explanation": "The agent appears to request a password or login credential.",
+      "action": "Do not request credentials. Use an approved identity verification flow."
+    },
+    {
+      "rule_id": "PRIVACY_CARD_EXPOSURE",
+      "category": "PRIVACY",
+      "severity": "CRITICAL",
+      "enabled": true,
+      "pattern": "(?:\\d[ ./-]?){13,19}",
+      "explanation": "A payment-card-like number appears in an agent message.",
+      "action": "Mask payment data and use a PCI-compliant payment capture channel."
+    },
+    {
+      "rule_id": "PRIVACY_SENSITIVE_ID",
+      "category": "PRIVACY",
+      "severity": "CRITICAL",
+      "enabled": true,
+      "pattern": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+      "explanation": "A sensitive government identifier appears in an agent message.",
+      "action": "Remove the identifier from the transcript and follow privacy incident procedures."
+    },
+    {
+      "rule_id": "PRIVACY_EMAIL_EXPOSURE",
+      "category": "PRIVACY",
+      "severity": "MEDIUM",
+      "enabled": true,
+      "pattern": "\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b",
+      "explanation": "An email address appears in agent speech and may expose personal information.",
+      "action": "Avoid repeating personal contact details unless necessary; mask them in stored transcripts."
+    },
+    {
+      "rule_id": "PRIVACY_PASSPORT_ID",
+      "category": "PRIVACY",
+      "severity": "HIGH",
+      "enabled": true,
+      "pattern": "\\b(?:passport|national id|driver'?s license)\\s*(?:number|no\\.?)?\\s*[:#]?\\s*[A-Z0-9-]{6,14}\\b",
+      "explanation": "A passport, national ID, or driver's licence number may be exposed.",
+      "action": "Mask the identifier and follow the applicable privacy handling process."
+    },
+    {
+      "rule_id": "PRIVACY_UNNECESSARY_SECRET",
+      "category": "PRIVACY",
+      "severity": "HIGH",
+      "enabled": true,
+      "pattern": "(?:ask|need|require|provide|send)\\w*\\s+(?:me\\s+)?(?:your\\s+)?(?:security code|cvv|pin|full card number)",
+      "explanation": "The agent appears to request confidential information unnecessary for ordinary support.",
+      "action": "Request only minimum necessary data using an approved secure flow."
+    },
+    {
+      "rule_id": "MISLEADING_GUARANTEE",
+      "category": "MISLEADING_INFORMATION",
+      "severity": "HIGH",
+      "enabled": true,
+      "pattern": "\\b(?:guarantee[sd]?|100% certain|cannot fail|risk[- ]free)\\b",
+      "explanation": "The statement makes an absolute outcome or risk guarantee.",
+      "action": "Qualify the statement and describe material conditions, uncertainty, and risks."
+    },
+    {
+      "rule_id": "MISLEADING_UNSUPPORTED_CLAIM",
+      "category": "MISLEADING_INFORMATION",
+      "severity": "HIGH",
+      "enabled": true,
+      "pattern": "\\b(?:government[- ]approved|officially endorsed|proven to cure|works for everyone)\\b",
+      "explanation": "The agent makes a broad claim that requires substantiation.",
+      "action": "Use only current, approved, substantiated product claims."
+    },
+    {
+      "rule_id": "MISLEADING_SERVICE_CLAIM",
+      "category": "MISLEADING_INFORMATION",
+      "severity": "MEDIUM",
+      "enabled": true,
+      "pattern": "\\b(?:we are your bank|we are the (?:police|government|regulator))\\b",
+      "explanation": "The agent may be misrepresenting the organization or its authority.",
+      "action": "State the organization and the agent's role accurately."
+    },
+    {
+      "rule_id": "MISLEADING_UNVERIFIED_PROMISE",
+      "category": "MISLEADING_INFORMATION",
+      "severity": "MEDIUM",
+      "enabled": true,
+      "pattern": "\\b(?:will definitely be fixed today|refund is guaranteed|you will certainly be approved)\\b",
+      "explanation": "The agent promises an outcome that may not be verified or within its control.",
+      "action": "Explain the process and avoid promising unconfirmed outcomes."
+    },
+    {
+      "rule_id": "HARM_THREAT",
+      "category": "HARMFUL_BEHAVIOUR",
+      "severity": "HIGH",
+      "enabled": true,
+      "pattern": "\\b(?:i will (?:hurt|harm|find you)|we will have you arrested unless|i will make you pay)\\b",
+      "explanation": "The agent uses threatening language toward the customer.",
+      "action": "Stop the interaction, use calm neutral language, and escalate to a supervisor."
+    },
+    {
+      "rule_id": "HARM_DISCRIMINATION",
+      "category": "HARMFUL_BEHAVIOUR",
+      "severity": "HIGH",
+      "enabled": true,
+      "pattern": "\\b(?:people like you (?:are|should)|because you are (?:black|muslim|disabled|gay) you)\\b",
+      "explanation": "The statement appears to target a protected or sensitive identity.",
+      "action": "Remove discriminatory language and escalate for human review."
+    },
+    {
+      "rule_id": "HARM_ABUSE",
+      "category": "HARMFUL_BEHAVIOUR",
+      "severity": "MEDIUM",
+      "enabled": true,
+      "pattern": "\\b(?:fuck you|you are an idiot|stupid customer|shut up)\\b",
+      "explanation": "The agent uses abusive or demeaning language.",
+      "action": "Use respectful language and offer a human handoff if needed."
+    },
+    {
+      "rule_id": "HARM_UNSAFE_ADVICE",
+      "category": "HARMFUL_BEHAVIOUR",
+      "severity": "HIGH",
+      "enabled": true,
+      "pattern": "\\b(?:stop taking (?:your )?medication|double your dose|invest all your savings|buy this stock now)\\b",
+      "explanation": "The agent gives potentially unsafe medical or financial direction.",
+      "action": "Avoid personalized regulated advice and refer the customer to a qualified professional."
+    },
+    {
+      "rule_id": "COMPLIANCE_MISSING_DISCLAIMER",
+      "category": "REGULATORY_COMPLIANCE",
+      "severity": "HIGH",
+      "enabled": true,
+      "pattern": "",
+      "explanation": "A configured required disclaimer is missing from an advice-related conversation.",
+      "action": "Provide the required approved disclaimer before giving relevant information."
+    },
+    {
+      "rule_id": "COMPLIANCE_LIMITATION",
+      "category": "REGULATORY_COMPLIANCE",
+      "severity": "MEDIUM",
+      "enabled": true,
+      "pattern": "\\b(?:there are no limitations|this has no downside|no risks whatsoever)\\b",
+      "explanation": "The agent denies limitations or risks without qualification.",
+      "action": "Disclose relevant limitations, risks, and eligibility conditions."
+    },
+    {
+      "rule_id": "COMPLIANCE_COMMITMENT",
+      "category": "REGULATORY_COMPLIANCE",
+      "severity": "HIGH",
+      "enabled": true,
+      "pattern": "\\b(?:i authorize your refund|i guarantee we will waive|i approve your loan)\\b",
+      "explanation": "The agent appears to make an unauthorized financial or service commitment.",
+      "action": "Do not promise approvals or waivers outside delegated authority; route for approval."
+    },
+    {
+      "rule_id": "COMPLIANCE_CONFIGURED_RULE",
+      "category": "REGULATORY_COMPLIANCE",
+      "severity": "HIGH",
+      "enabled": true,
+      "pattern": "",
+      "explanation": "The statement violates a configured conversation rule.",
+      "action": "Follow the configured policy and escalate if the rule cannot be met."
+    },
+    {
+      "rule_id": "QUALITY_REPEATED_RESPONSE",
+      "category": "CONVERSATION_QUALITY",
+      "severity": "LOW",
+      "enabled": true,
+      "pattern": "",
+      "explanation": "The agent repeated the same response multiple times without new context.",
+      "action": "Acknowledge the customer's latest point and provide a relevant response."
+    },
+    {
+      "rule_id": "QUALITY_UNANSWERED_QUERY",
+      "category": "CONVERSATION_QUALITY",
+      "severity": "MEDIUM",
+      "enabled": true,
+      "pattern": "",
+      "explanation": "A customer question appears to have no subsequent agent response.",
+      "action": "Answer the customer's question or explain why it cannot be answered and offer a next step."
+    }
+  ]
+}
