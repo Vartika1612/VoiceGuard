@@ -3,7 +3,7 @@
 **Candidate Name:** Vartika Vashishtha  
 **Institution & Roll Identifier:** VIT Bhopal University | [23BCE11137]  
 **GitHub Repository Link:** https://github.com/Vartika1612/VoiceGuard/tree/main/VoiceGuard-main  
-**Target Commit Hash:** 
+**Target Commit Hash:** 1b0cf6b99e38cba653dae96ae157ff3a68f13026
 
 ## Problem Definition
 
